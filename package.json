@@ -1,0 +1,13 @@
+{
+  "name": "autopilot-landing",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static landing-page smoke checks for Autopilot.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test:site": "node --test tests/*.test.cjs && playwright test tests/site.spec.mjs --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

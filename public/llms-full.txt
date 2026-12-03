@@ -1,0 +1,228 @@
+# AUTOP
+
+> AUTOP is the Development Autopilot: it takes issues from your GitHub board to merged pull requests, running the coding agent you already use (Claude Code or Codex) on your own machine, by your rules. Private alpha; join the waitlist by signing in with GitHub.
+
+Autop is open source under the Apache-2.0 licence. Source, documentation and feedback: https://github.com/autop-dev/autop
+
+## AUTOP — Open-source development autopilot for GitHub Projects
+
+Source: https://autop.dev/
+
+### Your projects, on autopilot.
+
+Less coordination. More progress.
+
+File the issue. Get the pull request. Your coding agent. Your projects. Your rules.
+
+### Watch an idea become a merged PR.
+
+Works with your setup: GitHub, Claude Code, Codex. No new way of working. Just less work to manage.
+
+### Your projects don’t have to wait their turn.
+
+Several projects. Multiple repositories. A shared pool of runners keeps work moving in parallel.
+
+Shared runners. Independent progress. Concurrency depends on available runners.
+
+### Make more of what you already have.
+
+### Use the tools you already have.
+
+The coding agent you already use. Compute you already have access to.
+
+Mac mini, workstation, or a server you can access. Autop-hosted runners are planned.
+
+### Let go. On your terms.
+
+Choose how often Autop asks. Set the level for each project.
+
+### Less managing. More making.
+
+For developers building across projects and repositories.
+
+### A few practical things.
+
+**What do I need to get started?**
+A GitHub organisation you own, Claude Code or Codex installed and logged in, and access to a Mac or Linux machine that stays on—a Mac mini, workstation, or server.
+
+**What happens when a task gets stuck?**
+Bounded retries, then a human handoff with a reason. Work is never retried forever.
+
+**Where do my coding agent credentials live?**
+With your coding agent, on the machine running it. The runner never reads, copies or proxies them.
+
+**Does Autop merge and deploy for me?**
+Merging follows your project’s autonomy level and branch rules. Deployment stays with your own pipeline.
+
+**What is a Development Autopilot?**
+A Development Autopilot is a service that takes issues from your GitHub board to merged pull requests. Autop does it with the coding agent you already use, on your own machine, with your checks and an automated review, under rules you set.
+Read the full definition → https://autop.dev/what-is-a-development-autopilot
+
+**Which coding agents does Autop work with?**
+Claude Code and Codex. Autop runs the one you already have installed and logged in; it never sees your provider login.
+
+**Does Autop run my code or any AI model in its own cloud?**
+No. Every model call and every build runs on your machine. The Autop plane only schedules work, enforces your rules, posts review verdicts and merges by your branch rules; it never clones your repositories.
+
+**Can Autop work across several repositories?**
+Yes. One project covers several repositories of one GitHub organisation on one Projects board, and a shared pool of runners keeps work moving in parallel.
+
+**How does Autop decide what to work on?**
+From your GitHub Projects board. Issues labelled autop with a priority label, in the Todo column, are picked in priority order; epics, sub-issues and blocked-by links set the sequence.
+
+**How much does Autop ask me?**
+As much as you choose, per project. Hands-on: you review every pull request. Guarded: checks and automated review, you step in on escalation. Autonomous: work keeps moving and only critical cases escalate.
+
+**Do I need a machine that stays on?**
+Yes. A Mac or Linux machine you can access: a Mac mini, a workstation, or a server. Autop-hosted machines are planned.
+
+**Is Autop available now?**
+As a private alpha. Join the waitlist by signing in with GitHub; Autop builds Autop in its own environment.
+
+**How is Autop different from a hosted coding agent?**
+Autop runs on your machine with your subscription and works across many repositories on one board; hosted coding agents typically run in their cloud, per task, usually one repository at a time.
+
+## Install AUTOP — Development Autopilot
+
+Source: https://autop.dev/install
+
+### Install AUTOP
+
+Three steps. About ten minutes if the prerequisites are in place.
+
+### What you need
+
+- A GitHub organisation you own. Autop works with organisation repositories and an organisation Projects board, not personal repositories.
+- Claude Code or Codex, installed and logged in. Autop runs the coding agent you already pay for. It never sees your provider login.
+- A Mac or Linux machine that stays on. Your workstation, an office box, or a server you rent. Autop-hosted machines are planned.
+
+### Step 1 — Join the waitlist
+
+Sign in with GitHub at app.autop.dev. While the alpha is private, new accounts are placed on the waitlist; you will see a notice, and we will let you in.
+
+### Step 2 — Connect your organisation
+
+From the console, install the three Autop GitHub Apps on your organisation, pick the Projects board and the repositories, and create your first project.
+
+### Step 3 — Install the runner
+
+```sh
+curl -fsSL https://autop.dev/install.sh | sh
+```
+
+The installer hands over to `autop runner setup --url https://api.autop.dev` which enrolls the machine into your workspace and asks which repositories and coding agents it may run.
+
+### Then
+
+File an issue on your board with the autop label and a priority. Autop picks it up, and your autonomy level decides what waits for you.
+
+Autop-hosted machines (VMs and Macs) are planned. Today a runner is yours to run.
+
+## What is a Development Autopilot? — AUTOP
+
+Source: https://autop.dev/what-is-a-development-autopilot
+
+### What is a Development Autopilot?
+
+A Development Autopilot takes the issues on your GitHub board and returns merged pull requests. Autop runs the coding agent you already use, Claude Code or Codex, on your own machine, runs your checks and an automated review, and merges by rules you set. You decide how often it asks: hands-on, guarded or autonomous.
+
+### Who is a Development Autopilot for?
+
+Developers who know what they want built and how it should be checked: solo and indie developers running a product across several repositories, and the team lead who wants a backlog worked without babysitting agent sessions. It is not aimed at people who want an app without touching the stack.
+
+### What does it do with an issue?
+
+It takes an issue from your GitHub Projects board, writes a spec, implements it on your machine with your coding agent, runs your checks, opens a pull request, has it reviewed, and merges by your rules. When a task gets stuck it retries a bounded number of times, then hands off to you with a reason.
+
+### What is it not?
+
+Not a hosted coding agent: nothing of yours runs in Autop's cloud, and your subscription stays yours. Not a chat-to-app builder: it works from issues in repositories you own, with checks you define. Not a replacement for your coding agent: it runs Claude Code or Codex for you.
+
+### What do you need?
+
+- A GitHub organisation you own.
+- Claude Code or Codex, installed and logged in.
+- A Mac or Linux machine that stays on.
+
+Autop-hosted machines are planned.
+
+### How much control do you keep?
+
+All of it, by project: hands-on, guarded or autonomous. Your credentials stay with your coding agent on your machine; the runner never reads, copies or proxies them. Deployment stays with your own pipeline.
+
+## How Autop works — Development Autopilot
+
+Source: https://autop.dev/how-it-works
+
+### How Autop works
+
+Autop watches your GitHub Projects board, dispatches each ready issue to a runner on your machine, where Claude Code or Codex implements it, your checks run and an automated review posts its verdict. Merging follows the autonomy level you set per project. Autop coordinates; it never runs models or clones repositories itself.
+
+### What happens to an issue?
+
+1. Issue: you file it on your board with the autop label and a priority.
+2. Dispatch: Autop leases it to a runner with capacity.
+3. Build: your coding agent implements it in a worktree on your machine.
+4. Check: your build, tests and lint run on the same machine.
+5. Pull request: the runner publishes the branch and opens the PR.
+6. Review: an automated review posts its verdict; hands-on projects wait for you.
+7. Merge: by your branch rules and autonomy level; deployment stays in your pipeline.
+
+### Where does everything live?
+
+GitHub carries the issues and pull requests. The Autop plane schedules work and enforces your rules. Your machine runs the coding agent, the checks, and holds every credential.
+
+| | Your GitHub organisation | Autop | Your machine |
+|---|---|---|---|
+| Your code and worktrees | Repositories | – | Clones and worktrees |
+| Your coding agent and its login | – | – | ● (never read or copied) |
+| Issues, pull requests, reviews | ● | Posts verdicts, merges by your rules | Publishes branches and PRs |
+| Scheduling, leases, your autonomy rules | Board status | ● | – |
+| Model calls | – | – (never) | Your agent to its provider |
+| Publishing token | – | Minted per job | Used, never stored |
+
+● yes, – no.
+
+Deployment stays with your own pipeline.
+
+### How often does Autop ask you?
+
+- Hands-on — you review every pull request. For an existing production project you are still nervous about.
+- Guarded — checks and automated review; you step in on escalation. For production with no or few users.
+- Autonomous — keep moving; critical cases escalate. For an established process or a prototype.
+
+Set the level per project. Your project settings decide; nothing on this page changes them.
+
+### Which coding agents and machines?
+
+Claude Code and Codex, installed and logged in on a Mac or Linux machine that stays on: a Mac mini, a workstation, or a server you rent. Autop-hosted machines are planned.
+
+## Autop compared with the usual ways to ship with AI
+
+Source: https://autop.dev/compare
+
+### Autop compared with the usual ways to ship with AI
+
+Three ways people ship with AI today: manual coding-agent sessions, hosted coding agents and chat-to-app builders. Autop is a fourth: it runs the coding agent you already use, on your machine, from the issues on your board, across many repositories, with your checks and your merge rules.
+
+### How do the four approaches differ?
+
+| | Manual agent sessions | Hosted coding agents | Chat-to-app builders | Autop |
+|---|---|---|---|---|
+| Who drives | You, prompt by prompt | The service, from an issue | The service, from a chat | Autop, from your issues |
+| Where it runs | Your machine | Their cloud | Their cloud | Your machine |
+| Whose subscription | Yours | Typically theirs, per task | Theirs | Yours |
+| Repositories | One at a time | Usually one per task | One app | Many, on one board |
+| Checks and review | You run them | Varies | Usually none | Your checks, plus automated review |
+| Who merges | You | You | They deploy for you | Your rules, hands-on to autonomous |
+| Built for | Developers at the keyboard | Teams on a platform | People who want an app without touching the stack | Developers who know what they want built |
+
+### When is Autop the wrong choice?
+
+When you want an app without touching the stack, a chat-to-app builder fits better. When you have no machine that can stay on and no GitHub organisation, Autop cannot run yet; Autop-hosted machines are planned.
+
+### What does Autop work with?
+
+Works with GitHub, Claude Code and Codex. No new way of working, just less work to manage.
+
+App builders are for people who want an app without touching the stack. Autop is for developers who know what they want built and how it should be checked.

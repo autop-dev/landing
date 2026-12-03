@@ -1,0 +1,12 @@
+node_modules/
+playwright-report/
+test-results/
+.autopilot/
+.DS_Store
+
+# Temporary credentials emitted by the GitHub OIDC auth action.
+gha-creds-*.json
+firebase-debug.log*
+
+# Local/CI visual evidence; never publish or commit captures.
+screenshots/

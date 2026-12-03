@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AUTOP social preview (1280×640)</title>
+<style>
+  @font-face { font-family: Geist; src: url("../public/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Mono; src: url("../public/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 400 700; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body { position: relative; padding: 48px; background: #f5f5ef; color: #20231f; font-family: Geist, sans-serif; }
+  .brand { display: flex; align-items: center; gap: 18px; font-size: 48px; font-weight: 800; letter-spacing: -2px; }
+  .mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #20231f; color: #ccff5f; }
+  .mark svg { width: 88%; height: 88%; }
+  h1 { width: 1020px; margin: 38px 0 0; font-size: 56px; font-weight: 580; line-height: 1.04; letter-spacing: -.04em; }
+  h1 span { background: linear-gradient(transparent 62%, #ccff5f 62%); }
+  .workflow { position: absolute; right: 48px; bottom: 48px; left: 48px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .step { position: relative; min-width: 0; border-top: 5px solid #20231f; padding-top: 12px; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; top: 56px; right: -25px; z-index: 1; font: 700 40px/1 Geist, sans-serif; color: #697060; }
+  .number { display: block; margin-bottom: 6px; font: 700 40px/1 Mono, monospace; color: #697060; }
+  .label { display: block; font-size: 40px; font-weight: 650; line-height: 1.02; letter-spacing: -.04em; }
+</style>
+</head>
+<body>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M14.75 4h2.5v5h8.25l-3 8.5h-4.25L20.5 25H24v3H8v-3h3.5l2.25-7.5H9.5L6.5 9h8.25V4Z M10.5 12h11l-1 3h-9l-1-3Z"/></svg></span>AUTOP</div>
+  <h1>From issue to reviewed pull request, <span>on your own machine.</span></h1>
+  <div class="workflow">
+    <div class="step"><span class="number">01</span><span class="label">Issue on the board</span></div>
+    <div class="step"><span class="number">02</span><span class="label">Agent on your machine</span></div>
+    <div class="step"><span class="number">03</span><span class="label">Pull request</span></div>
+    <div class="step"><span class="number">04</span><span class="label">Review and revision</span></div>
+    <div class="step"><span class="number">05</span><span class="label">You merge</span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+# A pull request runs the gate (site smoke, installer checks); a push to main
+# runs only the `deploy` job, releasing the merge commit (D84/D90) without
+# rerunning the gate the PR passed (control C80). The deploy stays in this
+# file because its keyless identity is restricted to this workflow.
+name: CI
+
+on:
+  # PRs into `epic/*` integration branches run no CI (control C56): ATC merges
+  # children on its own `Autop / …` statuses, and the epic release PR into
+  # main carries the whole integration through these gates.
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Finish a live release before allowing the next main run to deploy.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: site
+    # Not on a push to main: the PR ran this gate (C80).
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install site dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Site smoke
+        run: npm run test:site
+        env:
+          UPDATE_SCREENSHOTS: "1"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: screenshots-${{ github.event.pull_request.head.sha || github.sha }}
+          path: screenshots/
+          if-no-files-found: error
+
+  installer:
+    # Not on a push to main: the PR ran this gate (C80).
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: install.sh parses and passes shellcheck
+        run: |
+          set -eu
+          sh -n public/install.sh
+          sudo apt-get install -y -q shellcheck >/dev/null
+          shellcheck -s sh -S warning public/install.sh
+      - name: the published checksum matches
+        run: |
+          cd public && shasum -a 256 -c install.sh.sha256
+
+  deploy:
+    name: deploy landing
+    if: >-
+      github.repository == 'autop-dev/landing' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+
+      # Install tooling before creating short-lived deployment credentials.
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15.32.0
+
+      - name: Skip superseded commits
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [ "$current_head" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping deployment: this commit is no longer the main branch head." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Authenticate to Firebase without a stored key
+        if: steps.head.outputs.current == 'true'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: autopilot-88d34
+          workload_identity_provider: projects/1047575512305/locations/global/workloadIdentityPools/landing-github/providers/github
+          service_account: landing-deploy@autopilot-88d34.iam.gserviceaccount.com
+
+      - name: Deploy the landing site
+        if: steps.head.outputs.current == 'true'
+        run: >-
+          firebase deploy --project autopilot-88d34 --only hosting:landing
+          --non-interactive --message "GitHub Actions $GITHUB_SHA"
+
+      - name: Verify the live page matches this commit
+        if: steps.head.outputs.current == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            "https://autop.dev/?deploy=$GITHUB_SHA" --output "$RUNNER_TEMP/landing-live.html"
+          cmp public/index.html "$RUNNER_TEMP/landing-live.html"
+
+      - name: Record deployment
+        if: steps.head.outputs.current == 'true'
+        run: |
+          echo "Deployed commit $GITHUB_SHA to https://autop.dev" >> "$GITHUB_STEP_SUMMARY"

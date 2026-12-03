@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="How Autop runs Claude Code or Codex on your GitHub issues: the seven-step loop, what lives where, and the three autonomy levels that decide how often it asks.">
+  <title>How Autop works — Development Autopilot</title>
+  <link rel="canonical" href="https://autop.dev/how-it-works">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AUTOP">
+  <meta property="og:url" content="https://autop.dev/how-it-works">
+  <meta property="og:title" content="How Autop works — Development Autopilot">
+  <meta property="og:description" content="How Autop runs Claude Code or Codex on your GitHub issues: the seven-step loop, what lives where, and the three autonomy levels that decide how often it asks.">
+  <meta property="og:image" content="https://autop.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AUTOP, the Development Autopilot: your projects, on autopilot.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Autop works — Development Autopilot">
+  <meta name="twitter:description" content="How Autop runs Claude Code or Codex on your GitHub issues: the seven-step loop, what lives where, and the three autonomy levels that decide how often it asks.">
+  <meta name="twitter:image" content="https://autop.dev/og-image.png">
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/autop-tower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/article.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Autop works",
+    "description": "How Autop runs Claude Code or Codex on your GitHub issues: the seven-step loop, what lives where, and the three autonomy levels that decide how often it asks.",
+    "url": "https://autop.dev/how-it-works",
+    "mainEntityOfPage": "https://autop.dev/how-it-works",
+    "inLanguage": "en",
+    "datePublished": "2026-10-10",
+    "dateModified": "2026-10-10",
+    "author": {"@id": "https://autop.dev/#organization"},
+    "publisher": {"@id": "https://autop.dev/#organization"},
+    "image": "https://autop.dev/og-image.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://autop.dev/"},
+      {"@type": "ListItem", "position": 2, "name": "How Autop works", "item": "https://autop.dev/how-it-works"}
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="autop-tower" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M14.75 4h2.5v5h8.25l-3 8.5h-4.25L20.5 25H24v3H8v-3h3.5l2.25-7.5H9.5L6.5 9h8.25V4Z M10.5 12h11l-1 3h-9l-1-3Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+  <a class="brand" href="/" aria-label="AUTOP home"><span class="brand-mark" aria-hidden="true"><svg><use href="#autop-tower"/></svg></span>AUTOP</a>
+  <nav aria-label="Main navigation"><a href="/#how-it-works">How it works</a><a href="/#projects">Multi-project</a><a href="/#your-rules">Your rules</a></nav>
+</header>
+<main id="main">
+  <article class="wrap article">
+    <h1>How Autop works</h1>
+    <p>Autop watches your GitHub Projects board, dispatches each ready issue to a runner on your machine, where Claude Code or Codex implements it, your checks run and an automated review posts its verdict. Merging follows the autonomy level you set per project. Autop coordinates; it never runs models or clones repositories itself.</p>
+    <h2>What happens to an issue?</h2>
+    <ol>
+      <li>Issue: you file it on your board with the autop label and a priority.</li>
+      <li>Dispatch: Autop leases it to a runner with capacity.</li>
+      <li>Build: your coding agent implements it in a worktree on your machine.</li>
+      <li>Check: your build, tests and lint run on the same machine.</li>
+      <li>Pull request: the runner publishes the branch and opens the PR.</li>
+      <li>Review: an automated review posts its verdict; hands-on projects wait for you.</li>
+      <li>Merge: by your branch rules and autonomy level; deployment stays in your pipeline.</li>
+    </ol>
+    <h2>Where does everything live?</h2>
+    <p>GitHub carries the issues and pull requests. The Autop plane schedules work and enforces your rules. Your machine runs the coding agent, the checks, and holds every credential.</p>
+    <table class="matrix" aria-label="What lives where">
+      <thead><tr><td></td><th scope="col">Your GitHub organisation</th><th scope="col">Autop</th><th scope="col">Your machine</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your code and worktrees</th><td data-label="Your GitHub organisation">Repositories</td><td data-label="Autop"><span aria-hidden="true">–</span><span class="marks">no</span></td><td data-label="Your machine">Clones and worktrees</td></tr>
+        <tr><th scope="row">Your coding agent and its login</th><td data-label="Your GitHub organisation"><span aria-hidden="true">–</span><span class="marks">no</span></td><td data-label="Autop"><span aria-hidden="true">–</span><span class="marks">no</span></td><td data-label="Your machine"><span><span aria-hidden="true">●</span><span class="marks">yes</span> (never read or copied)</span></td></tr>
+        <tr><th scope="row">Issues, pull requests, reviews</th><td data-label="Your GitHub organisation"><span aria-hidden="true">●</span><span class="marks">yes</span></td><td data-label="Autop">Posts verdicts, merges by your rules</td><td data-label="Your machine">Publishes branches and PRs</td></tr>
+        <tr><th scope="row">Scheduling, leases, your autonomy rules</th><td data-label="Your GitHub organisation">Board status</td><td data-label="Autop"><span aria-hidden="true">●</span><span class="marks">yes</span></td><td data-label="Your machine"><span aria-hidden="true">–</span><span class="marks">no</span></td></tr>
+        <tr><th scope="row">Model calls</th><td data-label="Your GitHub organisation"><span aria-hidden="true">–</span><span class="marks">no</span></td><td data-label="Autop"><span><span aria-hidden="true">–</span><span class="marks">no</span> (never)</span></td><td data-label="Your machine">Your agent to its provider</td></tr>
+        <tr><th scope="row">Publishing token</th><td data-label="Your GitHub organisation"><span aria-hidden="true">–</span><span class="marks">no</span></td><td data-label="Autop">Minted per job</td><td data-label="Your machine">Used, never stored</td></tr>
+      </tbody>
+    </table>
+    <p>Deployment stays with your own pipeline.</p>
+    <h2>How often does Autop ask you?</h2>
+    <ul>
+      <li><strong>Hands-on</strong> — you review every pull request. For an existing production project you are still nervous about.</li>
+      <li><strong>Guarded</strong> — checks and automated review; you step in on escalation. For production with no or few users.</li>
+      <li><strong>Autonomous</strong> — keep moving; critical cases escalate. For an established process or a prototype.</li>
+    </ul>
+    <p>Set the level per project. Your project settings decide; nothing on this page changes them.</p>
+    <h2>Which coding agents and machines?</h2>
+    <p>Claude Code and Codex, installed and logged in on a Mac or Linux machine that stays on: a Mac mini, a workstation, or a server you rent. Autop-hosted machines are planned.</p>
+    <div class="read-next"><span class="eyebrow">Read next</span><a href="/what-is-a-development-autopilot">What is a Development Autopilot? <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/compare">Autop compared <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/install">Install AUTOP <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <a class="button dark" href="https://app.autop.dev">Join the waitlist <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+</main>
+<footer class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg><use href="#autop-tower"/></svg></span>AUTOP</a><span>Your projects. Your agents. Your rules.</span><a href="/install">How to install</a><a href="/what-is-a-development-autopilot">What is a Development Autopilot</a><a href="/how-it-works">How Autop works</a><a href="/compare">Autop compared</a><a href="#top">Back to top ↑</a><span>© 2026 AUTOP</span></footer>
+</body>
+</html>

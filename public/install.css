@@ -1,0 +1,26 @@
+/* Install page: prerequisite cards, numbered step cards and the command block on top of design.css and article.css. */
+.install > :is(section, ol, p) { max-width: 960px; }
+.install :is(.prereq-list, .step-list) { display: grid; gap: 18px; padding: 0; list-style: none; }
+.prereq-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step-list { margin-top: 36px; counter-reset: step; }
+.install :is(.prereq-list, .step-list) > li { min-width: 0; margin: 0; padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: #eef0e7; }
+.prereq-list li p { font-size: 16px; }
+.prereq-list li p:first-child { font-weight: 550; color: var(--ink); }
+.prereq-list li p + p { margin-top: 8px; }
+.step-list > li { counter-increment: step; }
+.step-list > li::before { content: counter(step, decimal-leading-zero); content: counter(step, decimal-leading-zero) / ""; display: block; margin-bottom: 10px; font: 11px/1.5 var(--mono); letter-spacing: 1px; color: #5d6157; }
+.step-list h2 { margin-top: 0; font-size: 24px; color: var(--ink); }
+.step-list .button { margin-top: 22px; }
+.install-command { margin: 18px 0 14px; padding: 16px 18px; border-radius: 8px; background: #e9ece2; color: var(--ink); font: 15px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.install-command::before { content: "$ "; content: "$ " / ""; color: #5d6157; }
+.install code span { white-space: nowrap; }
+.install code { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; color: inherit; }
+.install-command code { font-size: inherit; }
+#then a { text-decoration: underline; text-underline-offset: 3px; }
+.install .install-note { margin-top: 36px; font-size: 13px; color: #5d6157; }
+@media(max-width:600px) {
+ .prereq-list { grid-template-columns: 1fr; }
+ .install :is(.prereq-list, .step-list) > li { padding: 18px; }
+ .step-list h2 { font-size: 21px; }
+ .install-command { padding: 12px 10px; font-size: 13px; }
+}

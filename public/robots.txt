@@ -1,0 +1,54 @@
+# AUTOP (autop.dev): every crawler is welcome, including AI search and
+# training agents (operator decision 2026-10-09). The installer script and
+# its checksum are fetched by `curl | sh`, not pages to index.
+User-agent: *
+Allow: /
+Disallow: /install.sh
+Disallow: /install.sh.sha256
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://autop.dev/sitemap.xml

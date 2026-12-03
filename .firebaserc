@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "autopilot-88d34"
+  },
+  "targets": {
+    "autopilot-88d34": {
+      "hosting": {
+        "landing": [
+          "autopilot-88d34"
+        ]
+      }
+    }
+  }
+}

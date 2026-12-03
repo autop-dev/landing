@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5ef">
+    <meta name="description" content="Install AUTOP in three steps: join the waitlist with GitHub, connect your organisation, and install the runner on a Mac or Linux machine that stays on.">
+    <title>Install AUTOP — Development Autopilot</title>
+    <link rel="canonical" href="https://autop.dev/install">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AUTOP">
+    <meta property="og:url" content="https://autop.dev/install">
+    <meta property="og:title" content="Install AUTOP — Development Autopilot">
+    <meta property="og:description" content="Install AUTOP in three steps: join the waitlist with GitHub, connect your organisation, and install the runner on a Mac or Linux machine that stays on.">
+    <meta property="og:image" content="https://autop.dev/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AUTOP, the Development Autopilot: your projects, on autopilot.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Install AUTOP — Development Autopilot">
+    <meta name="twitter:description" content="Install AUTOP in three steps: join the waitlist with GitHub, connect your organisation, and install the runner on a Mac or Linux machine that stays on.">
+    <meta name="twitter:image" content="https://autop.dev/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Install AUTOP",
+      "description": "Three steps. About ten minutes if the prerequisites are in place.",
+      "totalTime": "PT10M",
+      "supply": [
+        {"@type": "HowToSupply", "name": "A GitHub organisation you own"},
+        {"@type": "HowToSupply", "name": "Claude Code or Codex, installed and logged in"},
+        {"@type": "HowToSupply", "name": "A Mac or Linux machine that stays on"}
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Step 1 — Join the waitlist",
+          "text": "Sign in with GitHub at app.autop.dev. While the alpha is private, new accounts are placed on the waitlist; you will see a notice, and we will let you in."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Step 2 — Connect your organisation",
+          "text": "From the console, install the three Autop GitHub Apps on your organisation, pick the Projects board and the repositories, and create your first project."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Step 3 — Install the runner",
+          "text": "The installer hands over to autop runner setup --url https://api.autop.dev which enrolls the machine into your workspace and asks which repositories and coding agents it may run.",
+          "url": "https://autop.dev/install#steps"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://autop.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://autop.dev/install"}
+      ]
+    }
+    </script>
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/autop-tower.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/article.css">
+    <link rel="stylesheet" href="/install.css">
+  </head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="autop-tower" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M14.75 4h2.5v5h8.25l-3 8.5h-4.25L20.5 25H24v3H8v-3h3.5l2.25-7.5H9.5L6.5 9h8.25V4Z M10.5 12h11l-1 3h-9l-1-3Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+  <a class="brand" href="/" aria-label="AUTOP home"><span class="brand-mark" aria-hidden="true"><svg><use href="#autop-tower"/></svg></span>AUTOP</a>
+  <nav aria-label="Main navigation"><a href="/#how-it-works">How it works</a><a href="/#projects">Multi-project</a><a href="/#your-rules">Your rules</a></nav>
+</header>
+<main id="main">
+  <article class="wrap article install">
+    <h1 id="install-title">Install AUTOP</h1>
+    <p>Three steps. About ten minutes if the prerequisites are in place.</p>
+    <section id="prerequisites" aria-labelledby="prerequisites-title">
+      <h2 id="prerequisites-title">What you need</h2>
+      <ol class="prereq-list" role="list">
+        <li><p>A GitHub organisation you own.</p><p>Autop works with organisation repositories and an organisation Projects board, not personal repositories.</p></li>
+        <li><p>Claude Code or Codex, installed and logged in.</p><p>Autop runs the coding agent you already pay for. It never sees your provider login.</p></li>
+        <li><p>A Mac or Linux machine that stays on.</p><p>Your workstation, an office box, or a server you rent. Autop-hosted machines are planned.</p></li>
+      </ol>
+    </section>
+    <ol class="step-list" id="steps" role="list">
+      <li>
+        <h2>Step 1 — Join the waitlist</h2>
+        <p>Sign in with GitHub at app.autop.dev. While the alpha is private, new accounts are placed on the waitlist; you will see a notice, and we will let you in.</p>
+        <a class="button dark" href="https://app.autop.dev">Join the waitlist <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </li>
+      <li>
+        <h2>Step 2 — Connect your organisation</h2>
+        <p>From the console, install the three Autop GitHub Apps on your organisation, pick the Projects board and the repositories, and create your first project.</p>
+      </li>
+      <li>
+        <h2>Step 3 — Install the runner</h2>
+        <pre class="install-command" tabindex="0" role="region" aria-label="Install command"><code>curl -fsSL https://autop.dev/install.sh <span>| sh</span></code></pre>
+        <p>The installer hands over to <code>autop runner setup <span>--url</span> <span>https://api.autop.dev</span></code> which enrolls the machine into your workspace and asks which repositories and coding agents it may run.</p>
+      </li>
+    </ol>
+    <section id="then" aria-labelledby="then-title">
+      <h2 id="then-title">Then</h2>
+      <p>File an issue on your board with the autop label and a priority. Autop picks it up, and your autonomy level decides what waits for you.</p>
+      <p><a href="https://github.com/autop-dev/skills">Agent skills for filing work and checking status <span aria-hidden="true">→</span></a></p>
+    </section>
+    <p class="install-note">Autop-hosted machines (VMs and Macs) are planned. Today a runner is yours to run.</p>
+  </article>
+</main>
+<footer class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg><use href="#autop-tower"/></svg></span>AUTOP</a><span>Your projects. Your agents. Your rules.</span><a href="/install">How to install</a><a href="/what-is-a-development-autopilot">What is a Development Autopilot</a><a href="/how-it-works">How Autop works</a><a href="/compare">Autop compared</a><a href="#top">Back to top ↑</a><span>© 2026 AUTOP</span></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# AUTOP
+
+> AUTOP is the Development Autopilot: it takes issues from your GitHub board to merged pull requests, running the coding agent you already use (Claude Code or Codex) on your own machine, by your rules. Private alpha; join the waitlist by signing in with GitHub.
+
+Autop coordinates; your machine executes. Every model call and build runs on a runner you control; the Autop plane schedules, enforces your autonomy level, posts review verdicts and merges by your branch rules. It never clones repositories or sees your coding agent's login. Autop-hosted machines are planned.
+
+Autop is open source under the Apache-2.0 licence. Source, documentation and feedback: https://github.com/autop-dev/autop
+
+## Pages
+
+- [Homepage](https://autop.dev/): what Autop does, the task journey, multi-project runners, autonomy levels, FAQ.
+- [What is a Development Autopilot?](https://autop.dev/what-is-a-development-autopilot): the definition, who it is for, what it is not, prerequisites.
+- [How Autop works](https://autop.dev/how-it-works): the seven-step loop, what lives where, the three autonomy levels.
+- [Autop compared](https://autop.dev/compare): manual agent sessions, hosted coding agents, chat-to-app builders and Autop, by category.
+- [Install AUTOP](https://autop.dev/install): prerequisites and the three installation steps.
+
+## Optional
+
+- [Full text of every page](https://autop.dev/llms-full.txt)
+- [Agent skills for filing work and checking status](https://github.com/autop-dev/skills)
